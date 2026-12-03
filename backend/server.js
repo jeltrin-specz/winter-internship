@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import userRoutes from './routes/UserRoute.js';
+import aiRoutes from './routes/temp.js';
 import cors from 'cors';
 import logger from './middlewares/logger.js';
 
@@ -11,18 +12,21 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 app.use(logger);
+
 app.get('/', (_request, response) => {
     response.json({
         message: 'User API is running',
-        endpoints: ['/api/user', '/api/users'],
+        endpoints: ['/api/user', '/api/users', '/api/ai/test'],
     });
 });
+
 app.use(['/api/user', '/api/users'], userRoutes);
+app.use('/api/ai', aiRoutes);
 
 async function startServer() {
-    const mongoUrl = process.env.MONGODB_URL;
+    const mongoUrl = process.env.MONGODB_URI;
     if (!mongoUrl) {
-        throw new Error('MONGODB_URL environment variable is required');
+        throw new Error('MONGODB_URI environment variable is required');
     }
 
     await mongoose.connect(mongoUrl);
