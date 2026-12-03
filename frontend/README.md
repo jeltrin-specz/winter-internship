@@ -6,7 +6,7 @@ A full-stack student directory with a React/Vite frontend and an Express/MongoDB
 
 - Create, read, and update student records
 - Filter the directory to records with the `student` role
-- Upload profile images up to 5 MB
+- Upload profile images up to 5 MBac
 - Preview local images before saving
 - Store student records in MongoDB
 - Store uploaded images in Cloudinary
